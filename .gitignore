@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.void/
+.cloudflare/
+.wrangler/
+.void-wrangler.jsonc
+.DS_Store
+.env
+.env.*
+!.env.example
+.dev.vars*
+# Internal product brief: not published
+campaign_decision_intelligence_owox_plugin_spec.md
+node_modules
+dist
+.void
+.wrangler
+.cloudflare
+*.tsbuildinfo

@@ -1,0 +1,31 @@
+{
+  "name": "campaign-decision-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.22" },
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "typecheck": "tsc --noEmit",
+    "test": "vp test run",
+    "postinstall": "void prepare"
+  },
+  "dependencies": {
+    "@owox/plugin-sdk": "0.49.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@void/react": "1.21.1",
+    "typescript": "^7.1.2",
+    "vite-plus": "1.12.0",
+    "void": "1.21.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
+  }
+}

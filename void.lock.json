@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "source": {
+    "name": "campaign-decision-intelligence",
+    "workers_dev": true
+  },
+  "resolved": {
+    "name": "campaign-decision-intelligence",
+    "workers_dev": true,
+    "compatibility_date": "2026-03-24"
+  },
+  "text": "{\n  \"name\": \"campaign-decision-intelligence\",\n  \"workers_dev\": true,\n  \"compatibility_date\": \"2026-03-24\"\n}\n"
+}
