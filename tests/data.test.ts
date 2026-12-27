@@ -113,6 +113,7 @@ describe('storage', () => {
 
 test('nothing in the plugin can change a live campaign', () => {
   expect(manifest.credentials).toEqual([]);
-  expect(Object.keys(manifest.backend.actions)).toEqual(['run-forecast']);
+  const { backend } = manifest as { backend?: { actions: object } };
+  expect(Object.keys(backend?.actions ?? {}).filter(a => a !== 'run-forecast')).toEqual([]);
   expect(demoConfig().decisionMode).toBe('recommend_only');
 });

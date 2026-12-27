@@ -1,6 +1,6 @@
 # Publishes the page and its backend to Cloudflare Workers.
 # Skipped until the CLOUDFLARE_ACCOUNT_ID repository variable exists; see "Go live" in README.md.
-name: Deploy
+name: Deploy to Cloudflare
 on:
   push:
     branches: [main]
@@ -14,8 +14,8 @@ jobs:
     if: vars.CLOUDFLARE_ACCOUNT_ID != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .node-version
           cache: npm

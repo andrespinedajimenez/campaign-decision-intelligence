@@ -1,14 +1,17 @@
 import type { PluginSchedule } from '@owox/plugin-sdk';
 import { useEffect, useState } from 'react';
+import manifest from '../../plugin.json';
 import { Notice, SelectField } from './parts';
 import { describeError, type Session } from './session';
 
 const ACTION = 'run-forecast';
+/** OWOX can only schedule actions of a backend, which a release on static hosting does not have. */
+const HAS_BACKEND = 'backend' in manifest;
 const hourText = (h: number) => `${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}`;
 
 /** One daily run per member. OWOX starts it whether or not the plugin is open. */
 export function Schedule({ session, timeZone, configSaved }: { session: Session; timeZone: string; configSaved: boolean }) {
-  const api = session.ctx?.schedules;
+  const api = HAS_BACKEND ? session.ctx?.schedules : undefined;
   const [schedule, setSchedule] = useState<PluginSchedule | null>(null);
   const [hour, setHour] = useState('7');
   const [state, setState] = useState<'loading' | 'ready' | 'busy'>('loading');
@@ -37,6 +40,7 @@ export function Schedule({ session, timeZone, configSaved }: { session: Session;
     try { setSchedule(await work()); } catch (e) { setError(describeError(e)); } finally { setState('ready'); }
   };
 
+  if (!HAS_BACKEND) return <Notice>Daily runs are not available in this version. The forecast updates when someone opens the plugin and newer data may exist, or selects Recalculate.</Notice>;
   if (session.demo) return <Notice>Scheduling works once the plugin is installed in OWOX.</Notice>;
   if (!api) return <Notice>This OWOX deployment does not support plugin schedules. You can still recalculate by hand.</Notice>;
   if (state === 'loading') return <p>Loading schedule…</p>;

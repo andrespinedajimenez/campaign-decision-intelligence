@@ -3,34 +3,52 @@
   "description": "Shows the chance of hitting your e-commerce goal if nothing changes, and advises where to explore, exploit, investigate or stop ad spend. Advisory only: it never changes live campaigns.",
   "delivery": {
     "type": "remote",
-    "url": "https://campaign-decision-intelligence.example.com/"
+    "url": "https://andrespinedajimenez.github.io/campaign-decision-intelligence/"
   },
   "credentials": [],
   "collections": [
     {
       "name": "customer_config",
       "scope": "project",
-      "entityBinding": { "type": "data-mart", "actions": { "read": "SEE", "create": "EDIT", "update": "EDIT", "delete": "EDIT" } }
+      "entityBinding": {
+        "type": "data-mart",
+        "actions": {
+          "read": "SEE",
+          "create": "EDIT",
+          "update": "EDIT",
+          "delete": "EDIT"
+        }
+      }
     },
     {
       "name": "forecast_snapshots",
       "scope": "project",
-      "entityBinding": { "type": "data-mart", "actions": { "read": "USE", "create": "USE", "update": "USE", "delete": "EDIT" } }
+      "entityBinding": {
+        "type": "data-mart",
+        "actions": {
+          "read": "USE",
+          "create": "USE",
+          "update": "USE",
+          "delete": "EDIT"
+        }
+      }
     },
     {
       "name": "decision_history",
       "scope": "project",
-      "entityBinding": { "type": "data-mart", "actions": { "read": "USE", "create": "USE", "update": "USE", "delete": "EDIT" } }
-    },
-    { "name": "preferences", "scope": "member" }
-  ],
-  "backend": {
-    "url": "/owox",
-    "actions": {
-      "run-forecast": {
-        "timeoutSeconds": 300,
-        "input": { "type": "object", "properties": {}, "additionalProperties": false }
+      "entityBinding": {
+        "type": "data-mart",
+        "actions": {
+          "read": "USE",
+          "create": "USE",
+          "update": "USE",
+          "delete": "EDIT"
+        }
       }
+    },
+    {
+      "name": "preferences",
+      "scope": "member"
     }
-  }
+  ]
 }

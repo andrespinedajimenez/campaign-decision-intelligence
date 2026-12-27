@@ -17,3 +17,4 @@ dist
 .wrangler
 .cloudflare
 *.tsbuildinfo
+dist-pages

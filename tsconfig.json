@@ -18,6 +18,7 @@
     "src",
     "pages",
     "routes",
-    "tests"
+    "tests",
+    "static"
   ]
 }
